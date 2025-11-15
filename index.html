@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>A12</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('river.jpg') no-repeat center center fixed;
+    background-size: cover; /* scale to cover whole page */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 40px;
+    color: #fff; /* optional: white text for contrast */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+  .container {
+    text-align: center;
+    background: rgba(0,0,0,0.4); /* semi-transparent dark overlay for readability */
+    padding: 20px;
+    border-radius: 12px;
+  }
+  #rankingList {
+    width: 300px;
+    padding: 0;
+    margin: 0 auto;
+    counter-reset: item;
+  }
+  #rankingList li {
+    list-style: none;
+    padding: 12px 12px 12px 55px;
+    margin-bottom: 10px;
+    background: #2f5d3a;       
+    border: 2px solid #1e3a24; 
+    cursor: move;
+    border-radius: 50px;
+    position: relative;
+    font-weight: bold;
+    color: #e9f5ea;            
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  #rankingList li::before {
+    counter-increment: item;
+    content: counter(item);
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1e3a24;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .ui-sortable-helper {
+    background: #3b7449 !important;
+    transform: scale(1.04);
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Why Would You Visit Guam?</h2>
+  <p>Drag the items to reorder them:</p>
+
+  <ul id="rankingList">
+    <li class="item">Culture</li>
+    <li class="item">Beach</li>
+    <li class="item">Hiking</li>
+    <li class="item">Food</li>
+    <li class="item">Shopping</li>
+  </ul>
+</div>
+
+<script>
+  $(function() {
+    $("#rankingList").sortable();
+  });
+</script>
+
+</body>
+</html>
